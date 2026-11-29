@@ -26,6 +26,7 @@ from app.api.v1.langgraph_ecommerce_agent import router as ecommerce_agent_route
 from app.api.v1.document_parsing import router as document_parsing_router
 from app.api.v1.document_chunking import router as document_chunking_router
 from app.api.v1.vector_knowledge import router as vector_knowledge_router
+from app.api.v1.advanced_retrieval import router as advanced_retrieval_router
 from app.core.constants import ApiTag
 
 
@@ -53,3 +54,4 @@ api_router.include_router(ecommerce_agent_router,tags=["Project 2 - LangGraph Ec
 api_router.include_router(document_parsing_router, tags=["Document Parsing"])
 api_router.include_router(document_chunking_router, tags=["Document Chunking"])
 api_router.include_router(vector_knowledge_router, tags=["Vector Knowledge"])
+api_router.include_router(advanced_retrieval_router, tags=["Advanced Retrieval"])
