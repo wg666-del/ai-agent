@@ -49,4 +49,5 @@ build-backend = "uv_build"
 members = [
     "chunking-demo",
     "embedding-vector-demo",
+    "chapter43-advanced-retrieval",
 ]
