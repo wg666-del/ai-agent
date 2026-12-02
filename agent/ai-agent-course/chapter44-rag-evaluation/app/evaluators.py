@@ -22,7 +22,14 @@ class JudgeResult(BaseModel):
 
 judge_llm = ChatOpenAI(
     model=os.environ.get("JUDGE_MODEL", "deepseek-chat"),
-    temperature=0).with_structured_output(JudgeResult)
+    api_key=os.environ.get("DEEPSEEK_API_KEY")
+    or os.environ.get("OPENAI_API_KEY"),
+    base_url=os.environ.get(
+        "DEEPSEEK_BASE_URL",
+        "https://api.deepseek.com",
+    ),
+    temperature=0,
+).with_structured_output(JudgeResult)
 
 
 CORRECTNESS_PROMPT = """
