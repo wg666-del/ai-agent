@@ -54,4 +54,5 @@ members = [
     "embedding-vector-demo",
     "chapter43-advanced-retrieval",
     "chapter44-rag-evaluation",
+    "chapter45-enterprise-rag",
 ]

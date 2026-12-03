@@ -28,6 +28,7 @@ from app.api.v1.document_chunking import router as document_chunking_router
 from app.api.v1.vector_knowledge import router as vector_knowledge_router
 from app.api.v1.advanced_retrieval import router as advanced_retrieval_router
 from app.api.v1.rag_evaluation import router as rag_evaluation_router
+from app.api.v1.enterprise_kb import router as enterprise_kb_router
 from app.core.constants import ApiTag
 
 
@@ -57,3 +58,4 @@ api_router.include_router(document_chunking_router, tags=["Document Chunking"])
 api_router.include_router(vector_knowledge_router, tags=["Vector Knowledge"])
 api_router.include_router(advanced_retrieval_router, tags=["Advanced Retrieval"])
 api_router.include_router(rag_evaluation_router, tags=["RAG Evaluation"])
+api_router.include_router(enterprise_kb_router, tags=["Enterprise Knowledge Base"])

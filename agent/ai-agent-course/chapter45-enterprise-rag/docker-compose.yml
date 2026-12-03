@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: chapter45-postgres
+    environment:
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: rag123
+      POSTGRES_DB: rag_db
+    ports:
+      # 5432 已被 ai_agent_postgres 占用，5433 已被 embedding-postgres 占用，
+      # 这里使用 5434，避免连到其它项目的数据库。
+      - "5434:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
