@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 
 from langchain_core.documents import Document
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_core.output_parsers import StructuredOutputParser
+from langchain_core.output_parsers import StrOutputParser
 from langchain_openai import ChatOpenAI
 
 from langgraph.graph import END, START, StateGraph
@@ -220,7 +220,7 @@ def generate_answer(
     rag_chain = (
         rag_prompt
         | llm
-        | StructuredOutputParser()
+        | StrOutputParser()
     )
 
     answer = rag_chain.invoke(
@@ -234,4 +234,125 @@ def generate_answer(
 
     return {
         "answer": answer,
+    }
+
+
+# =========================
+# 8. No Documents Node
+# =========================
+
+def no_documents(
+    state: RAGState,
+) -> dict:
+
+    print("\n知识库中没有检索到相关文档")
+
+    return {
+        "answer": (
+            "抱歉，当前企业知识库中没有检索到"
+            "与该问题相关的资料。"
+            "请尝试调整问题关键词，"
+            "或者确认相关知识文档是否已经入库。"
+        ),
+        "sources": [],
+    }
+
+
+# =========================
+# 9. Conditional Routing
+# =========================
+
+def route_after_retrieval(
+    state: RAGState,
+) -> str:
+
+    documents = state.get("documents", [])
+
+    if not documents:
+        return "no_documents"
+
+    return "generate_answer"
+
+
+# =========================
+# 10. Build LangGraph
+# =========================
+
+def build_rag_graph():
+
+    workflow = StateGraph(RAGState)
+
+    # 注册节点
+    workflow.add_node(
+        "retrieve_documents",
+        retrieve_documents,
+    )
+
+    workflow.add_node(
+        "generate_answer",
+        generate_answer,
+    )
+
+    workflow.add_node(
+        "no_documents",
+        no_documents,
+    )
+
+    # START -> Retriever
+    workflow.add_edge(
+        START,
+        "retrieve_documents",
+    )
+
+    # Retriever -> Conditional Routing
+    workflow.add_conditional_edges(
+        "retrieve_documents",
+        route_after_retrieval,
+        {
+            "generate_answer": "generate_answer",
+            "no_documents": "no_documents",
+        },
+    )
+
+    # Generate -> END
+    workflow.add_edge(
+        "generate_answer",
+        END,
+    )
+
+    workflow.add_edge(
+        "no_documents",
+        END,
+    )
+
+
+    # Compile Graph
+    return workflow.compile()
+
+
+# =========================
+# 11. Compile RAG Graph
+# =========================
+
+rag_graph = build_rag_graph()
+
+
+# =========================
+# 12. Public RAG API
+# =========================
+
+def ask_rag(
+    question: str,
+) -> dict:
+
+    result = rag_graph.invoke(
+        {
+            "question": question,
+        }
+    )
+
+    return {
+        "question": question,
+        "answer": result.get("answer", ""),
+        "sources": result.get("sources", []),
     }

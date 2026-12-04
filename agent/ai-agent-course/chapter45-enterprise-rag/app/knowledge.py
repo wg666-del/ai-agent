@@ -143,12 +143,17 @@ retriever = vector_store.as_retriever(
     }
 )
 
-docs = retriever.invoke(
-    "公司员工出差报销需要满足哪些条件？"
-)
 
-for doc in docs:
+# 这段检索测试只在直接运行 python app/knowledge.py 时执行，
+# 避免 import app.knowledge 时（如 uvicorn 启动）就发起一次检索。
+if __name__ == "__main__":
 
-    print(doc.page_content)
+    docs = retriever.invoke(
+        "公司员工出差报销需要满足哪些条件？"
+    )
 
-    print(doc.metadata)
+    for doc in docs:
+
+        print(doc.page_content)
+
+        print(doc.metadata)
