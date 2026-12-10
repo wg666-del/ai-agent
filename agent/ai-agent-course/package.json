@@ -1,0 +1,5 @@
+{
+  "name": "ai-agent-course-npm-anchor",
+  "private": true,
+  "description": "npm 锚点文件：让 npm 把本目录识别为项目根，使项目级 .npmrc（公共 registry）对 npx 工具（如 MCP Inspector）生效。本项目的运行时依赖由 uv 管理，此处无需 npm 依赖。"
+}
