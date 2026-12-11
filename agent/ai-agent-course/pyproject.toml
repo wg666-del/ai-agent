@@ -56,4 +56,6 @@ members = [
     "chapter43-advanced-retrieval",
     "chapter44-rag-evaluation",
     "chapter45-enterprise-rag",
+    "chapter54-agent-mcp",
+    "mcp-stdio-demo",
 ]
