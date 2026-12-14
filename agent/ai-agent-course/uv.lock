@@ -28,6 +28,7 @@ members = [
     "chapter54-agent-mcp",
     "chapter55-enterprise-mcp-agent",
     "chapter56-multi-agent",
+    "chapter58-agent-collaboration",
     "chunking-demo",
     "embedding-vector-demo",
     "mcp-stdio-demo",
@@ -789,6 +790,27 @@ requires-dist = [
 name = "chapter56-multi-agent"
 version = "0.1.0"
 source = { editable = "chapter56-multi-agent" }
+dependencies = [
+    { name = "deepagents" },
+    { name = "langchain" },
+    { name = "langchain-openai" },
+    { name = "langgraph" },
+    { name = "python-dotenv" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "deepagents", specifier = ">=0.3,<1.0" },
+    { name = "langchain", specifier = ">=1.0,<2.0" },
+    { name = "langchain-openai", specifier = ">=1.0,<2.0" },
+    { name = "langgraph", specifier = ">=1.0,<2.0" },
+    { name = "python-dotenv", specifier = ">=1.0" },
+]
+
+[[package]]
+name = "chapter58-agent-collaboration"
+version = "0.1.0"
+source = { editable = "chapter58-agent-collaboration" }
 dependencies = [
     { name = "deepagents" },
     { name = "langchain" },
