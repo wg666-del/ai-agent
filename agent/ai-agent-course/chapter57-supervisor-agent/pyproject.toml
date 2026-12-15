@@ -1,0 +1,23 @@
+[project]
+name = "chapter57-supervisor-agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "wanggang2", email = "wanggang2@yxt.wecom.work" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "deepagents>=0.3,<1.0",
+    "langchain>=1.0,<2.0",
+    "langchain-openai>=1.0,<2.0",
+    "langgraph>=1.0,<2.0",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+chapter57-supervisor-agent = "chapter57_supervisor_agent:main"
+
+[build-system]
+requires = ["uv_build>=0.12.19,<0.13.0"]
+build-backend = "uv_build"

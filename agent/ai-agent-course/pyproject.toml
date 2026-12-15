@@ -61,4 +61,5 @@ members = [
     "chapter55-enterprise-mcp-agent",
     "chapter56-multi-agent",
     "chapter58-agent-collaboration",
+    "chapter57-supervisor-agent",
 ]
