@@ -1,7 +1,8 @@
 from pathlib import Path
 
 
-SALES_SAMPLE_CSV = """date,month,channel,product,revenue,orders,visitors,ad_spend,refunds,satisfaction
+SALES_SAMPLE_CSV = """
+date,month,channel,product,revenue,orders,visitors,ad_spend,refunds,satisfaction
 2026-05-01,2026-05,自然流量,AI课程A,12000,80,1600,1000,3,4.7
 2026-05-02,2026-05,自然流量,AI课程B,8200,52,1200,800,2,4.6
 2026-05-03,2026-05,短视频投放,AI课程A,18800,110,2500,5200,5,4.5
