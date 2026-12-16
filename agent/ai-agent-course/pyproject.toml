@@ -62,4 +62,5 @@ members = [
     "chapter56-multi-agent",
     "chapter58-agent-collaboration",
     "chapter57-supervisor-agent",
+    "chapter59-data-analysis-agent/backend",
 ]
