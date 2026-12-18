@@ -42,6 +42,7 @@ from app.api.v1.multi_agent_intro import router as multi_agent_intro_router
 from app.api.v1.supervisor_agent import router as supervisor_agent_router
 from app.api.v1.multi_agent_patterns import router as multi_agent_patterns_router
 from app.api.v1.data_analysis_multi_agent import router as data_analysis_multi_agent_router
+from app.api.v1.ai_permissions import router as ai_permissions_router
 
 
 from app.core.constants import ApiTag
@@ -87,3 +88,4 @@ api_router.include_router(multi_agent_intro_router, tags=["Multi-Agent Intro"])
 api_router.include_router(supervisor_agent_router, tags=["Supervisor Agent"])
 api_router.include_router(multi_agent_patterns_router, tags=["Multi-Agent Patterns"])
 api_router.include_router(data_analysis_multi_agent_router, tags=["Data Analysis Multi-Agent"])
+api_router.include_router(ai_permissions_router, tags=["AI Permissions"])
