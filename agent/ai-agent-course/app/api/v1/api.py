@@ -44,6 +44,9 @@ from app.api.v1.multi_agent_patterns import router as multi_agent_patterns_route
 from app.api.v1.data_analysis_multi_agent import router as data_analysis_multi_agent_router
 from app.api.v1.ai_permissions import router as ai_permissions_router
 from app.api.v1.ai_cost_control import router as ai_cost_control_router
+from app.api.v1.ai_security import router as ai_security_router
+from app.api.v1.ai_observability import router as ai_observability_router
+from app.api.v1.ai_performance import router as ai_performance_router
 
 
 from app.core.constants import ApiTag
@@ -91,3 +94,6 @@ api_router.include_router(multi_agent_patterns_router, tags=["Multi-Agent Patter
 api_router.include_router(data_analysis_multi_agent_router, tags=["Data Analysis Multi-Agent"])
 api_router.include_router(ai_permissions_router, tags=["AI Permissions"])
 api_router.include_router(ai_cost_control_router, tags=["AI Cost Control"])
+api_router.include_router(ai_security_router, tags=["AI Security"])
+api_router.include_router(ai_observability_router, tags=["AI Observability"])
+api_router.include_router(ai_performance_router, tags=["AI Performance"])
